@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Motorizada
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifa da Motorizada</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #f4f4f4; }
+  h1 { text-align: center; color: #d32f2f; }
+  .numbers { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 20px; }
+  .number { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #000; cursor: pointer; }
+  .number.selected { background: #4caf50; color: #fff; }
+  form { display: none; flex-direction: column; gap: 10px; }
+  input { padding: 10px; width: 100%; }
+  button { padding: 10px; background: #d32f2f; color: #fff; border: none; cursor: pointer; }
+  .pix { margin-top: 20px; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Rifa da Motorizada</h1>
+<p>Escolha seus números:</p>
+<div class="numbers" id="numbers"></div>
+
+<form id="buyerForm">
+  <input type="text" id="name" placeholder="Seu nome" required>
+  <input type="tel" id="phone" placeholder="Seu número de telefone" required>
+  <button type="submit">Finalizar Compra</button>
+</form>
+
+<div id="summary" style="display:none; text-align:center;">
+  <p id="total"></p>
+  <p>Chave PIX: 19999712975</p>
+  <p>Após o pagamento, você receberá a confirmação!</p>
+</div>
+
+<div id="success" style="display:none; text-align:center; color: green;">
+  <h2>Sucesso!</h2>
+  <p>O sorteio será no dia 10 de setembro ao vivo no Instagram <strong>luquinhas_.0dz9</strong> às 19:00</p>
+</div>
+
+<script>
+const numbersDiv = document.getElementById('numbers');
+const buyerForm = document.getElementById('buyerForm');
+const summary = document.getElementById('summary');
+const success = document.getElementById('success');
+const total = document.getElementById('total');
+
+let selectedNumbers = [];
+
+// Gerar números de 1 a 1000
+for(let i=1; i<=1000; i++){
+  const div = document.createElement('div');
+  div.classList.add('number');
+  div.textContent = i;
+  div.addEventListener('click', () => {
+    if(div.classList.contains('selected')){
+      div.classList.remove('selected');
+      selectedNumbers = selectedNumbers.filter(n => n !== i);
+    } else {
+      div.classList.add('selected');
+      selectedNumbers.push(i);
+    }
+  });
+  numbersDiv.appendChild(div);
+}
+
+// Mostrar formulário após selecionar números
+numbersDiv.addEventListener('click', () => {
+  if(selectedNumbers.length > 0){
+    buyerForm.style.display = 'flex';
+  } else {
+    buyerForm.style.display = 'none';
+  }
+});
+
+// Finalizar compra
+buyerForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  
+  // Mostrar resumo e valor
+  total.textContent = `Você comprou ${selectedNumbers.length} número(s) - Total: R$ ${selectedNumbers.length}`;
+  summary.style.display = 'block';
+
+  // Aqui você adicionaria envio dos dados para seu Gmail via backend
+  
+  // Limpar seleção e formulário
+  buyerForm.style.display = 'none';
+  numbersDiv.innerHTML = '';
+  selectedNumbers = [];
+  success.style.display = 'block';
+});
+</script>
+
+</body>
+</html>
